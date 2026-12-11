@@ -21,6 +21,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
+      models: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,6 +44,7 @@ jobs:
         env:
           OPENCODE_PERMISSION: '{"bash":"allow","edit":"allow","write":"allow","webfetch":"allow"}'
           INPUT_TASK: ${{ inputs.task }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TASK="$(cat <<'EOF'
           Cloud self-maintenance cycle. Read out/admin.json (a fleet snapshot produced outside your context). Then curl these public endpoints with curl and a short timeout: https://cloud-brain.eon-sovereign.workers.dev/v1/models and https://eon-agi.eon-sovereign.workers.dev/health. Write a concise markdown report to selfmaintenance/report.md: one status line per lane (cloud-brain API, AGI engine, fleet nodes seen in admin.json), any DOWN items, and exactly one recommended action. Maximum 40 lines. Do NOT modify product code or workflows and NEVER print secrets.
@@ -50,7 +52,7 @@ jobs:
           )"
           if [ -n "${INPUT_TASK:-}" ]; then TASK="$INPUT_TASK"; fi
           echo "task: ${TASK:0:140}..."
-          opencode run --model eon/deepseek-chat "$TASK" 2>&1 | tee out/result.txt || true
+          opencode run --model github-models/openai/gpt-4o-mini "$TASK" 2>&1 | tee out/result.txt || true
           {
             echo "## cloud-opencode run"
             echo '```'
