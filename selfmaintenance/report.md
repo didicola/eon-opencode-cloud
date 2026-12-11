@@ -1,12 +1,12 @@
-# Cloud Self-Maintenance Report
-Snapshot: 2026-12-11T18:32:06Z
+# Cloud self-maintenance report
 
-| Lane | Status |
-|---|---|
-| cloud-brain API (`/v1/models`) | UP — HTTP 200; 4 models listed |
-| AGI engine (`/health`) | UP — HTTP 200; eon-agi healthy |
-| Fleet nodes (`out/admin.json`) | UP — 13/13 OK |
+- cloud-brain models: UP (HTTP 200).
+- cloud-brain chat: DOWN (HTTP 503).
+- AGI engine: UP (HTTP 200).
+- Fleet nodes seen in admin.json: 13/13 healthy.
 
-DOWN items: none.
+## DOWN items
+- cloud-brain chat: HTTP 503.
 
-Recommended action: No intervention needed; continue routine monitoring.
+## Recommended action
+- Restore cloud-brain chat model availability, then rerun the endpoint health check.
