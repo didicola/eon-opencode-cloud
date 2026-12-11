@@ -39,13 +39,32 @@ jobs:
             echo '{"ok":false,"note":"MCP_ADMIN_TOKEN secret not set"}' > out/admin.json
           fi
           echo "admin snapshot bytes: $(wc -c < out/admin.json)"
+      - name: Health snapshot (public endpoints)
+        run: |
+          {
+            echo "## cloud-brain models"
+            curl -sS -o out/cb_models.json -w 'http=%{http_code}\n' --max-time 15 \
+              https://cloud-brain.eon-sovereign.workers.dev/v1/models || echo "curl_failed=$?"
+            head -c 600 out/cb_models.json; echo
+            echo "## cloud-brain chat"
+            curl -sS -o out/cb_chat.json -w 'http=%{http_code}\n' --max-time 30 \
+              -H 'Content-Type: application/json' \
+              -d '{"model":"pollinations/openai-fast","messages":[{"role":"user","content":"OK"}],"max_tokens":4}' \
+              https://cloud-brain.eon-sovereign.workers.dev/v1/chat/completions || echo "curl_failed=$?"
+            head -c 600 out/cb_chat.json; echo
+            echo "## eon-agi health"
+            curl -sS -o out/agi.json -w 'http=%{http_code}\n' --max-time 15 \
+              https://eon-agi.eon-sovereign.workers.dev/health || echo "curl_failed=$?"
+            head -c 600 out/agi.json; echo
+          } > out/checks.txt
+          cat out/checks.txt
       - name: Run task
         env:
           OPENCODE_PERMISSION: '{"bash":"allow","edit":"allow","write":"allow","webfetch":"allow"}'
           INPUT_TASK: ${{ inputs.task }}
         run: |
           TASK="$(cat <<'EOF'
-          Cloud self-maintenance cycle. Read out/admin.json (a fleet snapshot produced outside your context). Then curl these public endpoints with curl and a short timeout: https://cloud-brain.eon-sovereign.workers.dev/v1/models and https://eon-agi.eon-sovereign.workers.dev/health. Write a concise markdown report to selfmaintenance/report.md: one status line per lane (cloud-brain API, AGI engine, fleet nodes seen in admin.json), any DOWN items, and exactly one recommended action. Maximum 40 lines. Do NOT modify product code or workflows and NEVER print secrets.
+          Cloud self-maintenance cycle. Read out/admin.json (fleet snapshot) and out/checks.txt (endpoint health snapshot); both were produced outside your context. Write a concise markdown report to selfmaintenance/report.md: one status line per lane (cloud-brain models, cloud-brain chat, AGI engine, fleet nodes seen in admin.json), any DOWN items with HTTP status, and exactly one recommended action. Maximum 40 lines. Do NOT modify product code or workflows and NEVER print secrets.
           EOF
           )"
           if [ -n "${INPUT_TASK:-}" ]; then TASK="$INPUT_TASK"; fi
