@@ -12,15 +12,39 @@
         "deepseek-chat": { "name": "deepseek-chat" }
       }
     },
-    "github-models": {
+    "pollinations": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "GitHub Models (free, Actions token)",
+      "name": "Pollinations (free, no account)",
       "options": {
-        "baseURL": "https://models.github.ai/inference",
-        "apiKey": "{env:GITHUB_TOKEN}"
+        "baseURL": "https://text.pollinations.ai/openai",
+        "apiKey": "pollinations"
       },
       "models": {
-        "openai/gpt-4o-mini": { "name": "GPT-4o mini (GitHub Models)" }
+        "openai-fast": { "name": "openai-fast" }
+      }
+    }
+  },
+  "agent": {
+    "minimal": {
+      "description": "Minimal cloud agent with bash only (fits free prompt budget)",
+      "mode": "primary",
+      "prompt": "You are a concise cloud operations agent. Use the bash tool when needed. Reply with exactly what the user asks for. Do not add commentary.",
+      "tools": {
+        "bash": true,
+        "edit": false,
+        "write": false,
+        "read": false,
+        "glob": false,
+        "grep": false,
+        "list": false,
+        "webfetch": false,
+        "websearch": false,
+        "task": false,
+        "todowrite": false,
+        "lsp": false,
+        "skill": false,
+        "question": false,
+        "eon_*": false
       }
     }
   },
