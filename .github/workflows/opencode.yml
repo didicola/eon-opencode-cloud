@@ -50,7 +50,7 @@ jobs:
           )"
           if [ -n "${INPUT_TASK:-}" ]; then TASK="$INPUT_TASK"; fi
           echo "task: ${TASK:0:140}..."
-          opencode run --model eon/deepseek-chat "$TASK" 2>&1 | tee out/result.txt || true
+          opencode run --model pollinations/openai-fast --agent minimal --auto "$TASK" 2>&1 | tee out/result.txt || true
           {
             echo "## cloud-opencode run"
             echo '```'
