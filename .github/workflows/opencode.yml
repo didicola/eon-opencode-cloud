@@ -50,7 +50,14 @@ jobs:
           )"
           if [ -n "${INPUT_TASK:-}" ]; then TASK="$INPUT_TASK"; fi
           echo "task: ${TASK:0:140}..."
-          opencode run --model pollinations/openai-fast --agent minimal --auto "$TASK" 2>&1 | tee out/result.txt || true
+          set +e
+          opencode run --model pollinations/openai-fast --agent minimal --auto "$TASK" 2>&1 | tee out/result.txt
+          RC=${PIPESTATUS[0]}
+          echo "opencode_exit=$RC" | tee -a out/result.txt
+          if [ "$RC" -ne 0 ]; then
+            echo "::error::opencode run failed (exit $RC)"
+            exit "$RC"
+          fi
           {
             echo "## cloud-opencode run"
             echo '```'
