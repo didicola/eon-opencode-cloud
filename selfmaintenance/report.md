@@ -1,12 +1,8 @@
 # Cloud self-maintenance report
 
-- cloud-brain models: UP (HTTP 200).
+- cloud-brain models: UP (HTTP 200; 4 models listed).
 - cloud-brain chat: DOWN (HTTP 503).
 - AGI engine: UP (HTTP 200).
-- Fleet nodes seen in admin.json: 13/13 healthy.
+- Fleet nodes: UP (13/13 nodes seen in admin.json; all healthy).
 
-## DOWN items
-- cloud-brain chat: HTTP 503.
-
-## Recommended action
-- Restore cloud-brain chat model availability, then rerun the endpoint health check.
+Recommended action: Restore cloud-brain chat model availability and verify chat requests return HTTP 200.
