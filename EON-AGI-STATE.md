@@ -1,13 +1,13 @@
 # EON Cloud AGI State
 
-Updated: 2026-12-16T05:53:39Z
+Updated: 2026-12-16T17:06:41Z
 Worker: agi-cloud-v10 (v10); store=do-storage.
-Cycles: 44596. Passed: 42394. Failed: 2202. Score: 95.1%.
-Self-mods: 1782. Lessons: 50. Provisions: 32. Goals: 20.
-Best prompt: direct. LLM accuracy: 75.8%.
+Cycles: 44926. Passed: 42697. Failed: 2229. Score: 95.0%.
+Self-mods: 1796. Lessons: 50. Provisions: 32. Goals: 20.
+Best prompt: direct. LLM accuracy: 75.9%.
 
-Domains: math 2013/2075 (97.0%); logic 1718/2080 (82.6%); string 2259/2336 (96.7%); compare 3730/3850 (96.9%); alphasort 1946/1981 (98.2%); temporal 1934/1963 (98.5%); causal 1951/1957 (99.7%); spatial 1962/1965 (99.8%); creative 1950/1974 (98.8%).
-Last run: 2026-12-16T05:48:27.145Z.
+Domains: math 2028/2090 (97.0%); logic 1731/2099 (82.5%); string 2276/2353 (96.7%); compare 3740/3861 (96.9%); alphasort 1959/1994 (98.2%); temporal 1944/1973 (98.5%); causal 1970/1976 (99.7%); spatial 1978/1981 (99.8%); creative 1964/1988 (98.8%).
+Last run: 2026-12-16T17:03:25.719Z.
 Transfer probe: spatial -> revwordz delta 0.6 (base 0.4 / transfer 1).
 Driver: armed.
 
