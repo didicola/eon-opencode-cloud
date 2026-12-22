@@ -1,16 +1,16 @@
 # EON Cloud AGI State
 
-Updated: 2026-12-22T00:28:32Z
+Updated: 2026-12-22T13:53:36Z
 Worker: agi-cloud-v10 (v10); store=do-storage.
-Cycles: 1580. Passed: 1502. Failed: 78. Score: 95.1%.
-Self-mods: 62. Lessons: 50. Provisions: 30. Goals: 20.
-Best prompt: direct. LLM accuracy: 78.1%.
+Cycles: 48441. Passed: 45619. Failed: 2822. Score: 94.2%.
+Self-mods: 1936. Lessons: 50. Provisions: 32. Goals: 20.
+Best prompt: direct. LLM accuracy: 73.6%.
 
-Domains: math 120/123 (97.6%); logic 86/108 (79.6%); string 355/375 (94.7%); compare 590/623 (94.7%); alphasort 29/29 (100.0%); temporal 6/6 (100.0%); causal 5/5 (100.0%); spatial 14/14 (100.0%); creative 2/2 (100.0%).
-Last run: 2026-10-14T16:34:06.680Z.
-Transfer probe: alphasort -> temporal delta 0 (base 0.5 / transfer 0.5).
+Domains: math 2758/3027 (91.1%); logic 1833/2227 (82.3%); string 2395/2482 (96.5%); compare 3859/4004 (96.4%); alphasort 2093/2130 (98.3%); temporal 2065/2110 (97.9%); causal 2094/2101 (99.7%); spatial 2092/2111 (99.1%); creative 2087/2124 (98.3%).
+Last run: 2026-12-22T13:43:09.272Z.
+Transfer probe: causal -> math delta 0 (base 0 / transfer 0).
 Driver: armed.
-State: **STALE** — no advancement observed since 2026-10-14T16:34:06.680Z.
+
 
 Architecture map: https://github.com/didicola/eon-opencode-cloud/blob/main/ARCHITECTURE.md
 Known gaps: termux2 .3 last up 2026-10-21, LAN unverified 2026-10-27; ubuntu .72 phone-unreachable; Vercel read-only. /health is a 200-for-all stub; this card uses /self + /state + /driver.
