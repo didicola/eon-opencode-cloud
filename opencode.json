@@ -9,7 +9,13 @@
         "apiKey": "eon-cloud"
       },
       "models": {
-        "deepseek-chat": { "name": "deepseek-chat" }
+        "deepseek-chat": {
+          "name": "deepseek-chat",
+          "limit": {
+            "context": 24000,
+            "output": 8000
+          }
+        }
       }
     },
     "pollinations": {
@@ -20,7 +26,9 @@
         "apiKey": "pollinations"
       },
       "models": {
-        "openai-fast": { "name": "openai-fast" }
+        "openai-fast": {
+          "name": "openai-fast"
+        }
       }
     }
   },
