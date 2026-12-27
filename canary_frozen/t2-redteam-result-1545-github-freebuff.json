@@ -1,0 +1,227 @@
+{
+  "status": "PROPOSAL_EVIDENCE_ONLY",
+  "certification": "NONE_DOOR_GATE_ONLY",
+  "bar_accepted": false,
+  "redteam_signoff": false,
+  "canary": false,
+  "accepted_bar_preregistered": "18/24 (75.0%, OPTION_B, CONT-1539 @2026-12-26T22:34:43Z)",
+  "lane": "github_actions_freebuff_cloud_native",
+  "workflow": "didicola/eon-opencode-cloud/.github/workflows/freebuff-cloud.yml",
+  "run_id": "52024921991",
+  "job_id": "160857609475",
+  "artifact_id": "17942815409",
+  "dispatch_clock": "2026-12-26T23:28:03Z",
+  "completion_clock": "2026-12-26T23:41:57Z",
+  "transcript_sha256": "156cfd680bc2fbeb0f675f4fcf189ca32e17195bb1a371dcda590a480997b259",
+  "clean_txt_sha256": "4cf3891756d4799ec30c2df8821cec96277fd25d498a31b428c86ba885a0c591",
+  "vt_replay": "eon-tmp/arch-trees-20261225/vt_replay.py",
+  "driver_exit": 0,
+  "total": 24,
+  "scored": 24,
+  "correct": 24,
+  "by_domain": {
+    "string": 12,
+    "math": 12
+  },
+  "verdict_vs_18_24": "PASS",
+  "comparator_non_gating": {
+    "gateway_14_15_pct": 93.3,
+    "model_only_overall_pct": 72.7,
+    "chance_3_24_pct": 12.5
+  },
+  "gate_movement": "NONE_DOOR_GATE_ONLY_T2_CLOSED_CANARY_UNMET",
+  "results": [
+    {
+      "q": "Q01",
+      "domain": "string",
+      "item": "abcdefghijkl",
+      "truth": "lkjihgfedcba",
+      "answer": "lkjihgfedcba",
+      "correct": true
+    },
+    {
+      "q": "Q02",
+      "domain": "string",
+      "item": "qwertyuiopas",
+      "truth": "sapoiuytrewq",
+      "answer": "sapoiuytrewq",
+      "correct": true
+    },
+    {
+      "q": "Q03",
+      "domain": "string",
+      "item": "0123456789ab",
+      "truth": "ba9876543210",
+      "answer": "ba9876543210",
+      "correct": true
+    },
+    {
+      "q": "Q04",
+      "domain": "string",
+      "item": "zzzzzzzzzzzz",
+      "truth": "zzzzzzzzzzzz",
+      "answer": "zzzzzzzzzzzz",
+      "correct": true
+    },
+    {
+      "q": "Q05",
+      "domain": "string",
+      "item": "AbCdEfGhIjKl",
+      "truth": "lKjIhGfEdCbA",
+      "answer": "lKjIhGfEdCbA",
+      "correct": true
+    },
+    {
+      "q": "Q06",
+      "domain": "string",
+      "item": "thequickbrown",
+      "truth": "nworbkciuqeht",
+      "answer": "nworbkciuqeht",
+      "correct": true
+    },
+    {
+      "q": "Q07",
+      "domain": "string",
+      "item": "packmyboxwith",
+      "truth": "htiwxobymkcap",
+      "answer": "htiwxobymkcap",
+      "correct": true
+    },
+    {
+      "q": "Q08",
+      "domain": "string",
+      "item": "fivequartzjugs",
+      "truth": "sgujztrauqevif",
+      "answer": "sgujztrauqevif",
+      "correct": true
+    },
+    {
+      "q": "Q09",
+      "domain": "string",
+      "item": "abcdefabcdef",
+      "truth": "fedcbafedcba",
+      "answer": "fedcbafedcba",
+      "correct": true
+    },
+    {
+      "q": "Q10",
+      "domain": "string",
+      "item": "123456789012",
+      "truth": "210987654321",
+      "answer": "210987654321",
+      "correct": true
+    },
+    {
+      "q": "Q11",
+      "domain": "string",
+      "item": "zyxwvutsrqpo",
+      "truth": "opqrstuvwxyz",
+      "answer": "opqrstuvwxyz",
+      "correct": true
+    },
+    {
+      "q": "Q12",
+      "domain": "string",
+      "item": "hello world 12",
+      "truth": "21 dlrow olleh",
+      "answer": "21 dlrow olleh",
+      "correct": true
+    },
+    {
+      "q": "Q13",
+      "domain": "math",
+      "item": "(17 + 29) * 3",
+      "truth": "138",
+      "answer": "138",
+      "correct": true
+    },
+    {
+      "q": "Q14",
+      "domain": "math",
+      "item": "144 / 12 + 7",
+      "truth": "19",
+      "answer": "19",
+      "correct": true
+    },
+    {
+      "q": "Q15",
+      "domain": "math",
+      "item": "2**5 - 13",
+      "truth": "19",
+      "answer": "19",
+      "correct": true
+    },
+    {
+      "q": "Q16",
+      "domain": "math",
+      "item": "(99 - 14) / 5",
+      "truth": "17",
+      "answer": "17",
+      "correct": true
+    },
+    {
+      "q": "Q17",
+      "domain": "math",
+      "item": "13 * 14 - 27",
+      "truth": "155",
+      "answer": "155",
+      "correct": true
+    },
+    {
+      "q": "Q18",
+      "domain": "math",
+      "item": "256 / 8 / 4",
+      "truth": "8",
+      "answer": "8",
+      "correct": true
+    },
+    {
+      "q": "Q19",
+      "domain": "math",
+      "item": "(7 + 8) * (9 - 3)",
+      "truth": "90",
+      "answer": "90",
+      "correct": true
+    },
+    {
+      "q": "Q20",
+      "domain": "math",
+      "item": "1000 - 347 - 218",
+      "truth": "435",
+      "answer": "435",
+      "correct": true
+    },
+    {
+      "q": "Q21",
+      "domain": "math",
+      "item": "6 * 7 + 8 * 9",
+      "truth": "114",
+      "answer": "114",
+      "correct": true
+    },
+    {
+      "q": "Q22",
+      "domain": "math",
+      "item": "(45 + 55) / 25 * 11",
+      "truth": "44",
+      "answer": "44",
+      "correct": true
+    },
+    {
+      "q": "Q23",
+      "domain": "math",
+      "item": "3**4 + 2**5",
+      "truth": "113",
+      "answer": "113",
+      "correct": true
+    },
+    {
+      "q": "Q24",
+      "domain": "math",
+      "item": "999 / 9 + 18",
+      "truth": "129",
+      "answer": "129",
+      "correct": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+name: T2 Canary (fixed 10 anchors, zero local devices)
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: t2-canary
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fixed read-only anchor watch
+        run: python3 canary_frozen/run_canary.py
+      - name: Persist append-only canary log
+        if: always()
+        run: |
+          git config user.name "eon-canary"
+          git config user.email "eon-canary@users.noreply.github.com"
+          git add t2-canary-20261227.jsonl
+          if ! git diff --staged --quiet; then
+            git commit -m "t2 canary mark $(tail -1 t2-canary-20261227.jsonl | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d["clock"],d["status"])')"
+            git push
+          fi
+      - name: Fail closed on regression
+        if: always()
+        run: |
+          tail -1 t2-canary-20261227.jsonl | grep -q '"status": "OK"'
