@@ -1,15 +1,15 @@
 # EON Cloud AGI State
 
-Updated: 2026-12-31T23:30:09Z
+Updated: 2027-01-01T06:43:36Z
 Worker: agi-cloud-v10 (v10); store=do-storage.
-Cycles: 0. Passed: 0. Failed: 0. Score: 0.0%.
-Self-mods: 0. Lessons: 0. Provisions: 0. Goals: 0.
-Best prompt: direct. LLM accuracy: n/a.
+Cycles: 54081. Passed: 50841. Failed: 3240. Score: 94.0%.
+Self-mods: 2162. Lessons: 50. Provisions: 32. Goals: 20.
+Best prompt: direct. LLM accuracy: 72.7%.
 
-Domains: ?.
-Last run: ?.
-Transfer probe: none.
-Driver: not armed.
+Domains: math 6090/6582 (92.5%); logic 2004/2439 (82.2%); string 2592/2687 (96.5%); compare 4056/4212 (96.3%); alphasort 2300/2341 (98.2%); temporal 2261/2313 (97.8%); causal 2301/2309 (99.7%); spatial 2300/2324 (99.0%); creative 2296/2338 (98.2%).
+Last run: 2027-01-01T06:33:22.554Z.
+Transfer probe: causal -> math delta 0 (base 0 / transfer 0).
+Driver: armed.
 
 
 Architecture map: https://github.com/didicola/eon-opencode-cloud/blob/main/ARCHITECTURE.md
